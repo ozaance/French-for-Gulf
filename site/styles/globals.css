@@ -1,0 +1,82 @@
+/*
+ * Global styles.
+ * tokens.css and home.css are copied unchanged from FrenchForGulf-handoff/
+ * (validated final design). Keep project-specific additions in this file only.
+ */
+@import "./tokens.css";
+@import "./home.css";
+
+/* The dialog's confirmation title receives focus programmatically: no ring on it. */
+.dialog h2[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- Arabic ---------- */
+.ffg[lang="ar"] {
+  --serif: 'Noto Naskh Arabic', 'Cormorant Garamond', Georgia, serif;
+  --sans: 'IBM Plex Sans Arabic', 'Jost', 'Helvetica Neue', Arial, sans-serif;
+}
+/* Letter-spacing breaks the joins between Arabic letters. */
+.ffg[lang="ar"] * { letter-spacing: 0; }
+/* No italics in Arabic. */
+.ffg[lang="ar"] :is(em, .prog-promise, .guar-title) { font-style: normal; }
+/* Naskh needs more room above and below than Cormorant. */
+.ffg[lang="ar"] :is(h1, h2, h3) { line-height: 1.35; }
+.ffg[lang="ar"] .eyebrow { font-size: 14px; }
+
+/* ---------- Navigation 901–1100 px ----------
+ * The reference only switches to the hamburger menu at 900 px, but between 901 and
+ * 1100 px the links + language selector + CTA do not fit (already in English, more so
+ * in French): links wrapped and the CTA was cut off. Switch to the menu at 1100 px.
+ */
+@media (max-width: 1100px) {
+  .links, .nav-cta { display: none; }
+  .menu-btn { display: inline-flex; }
+  .nav-right { margin-inline-start: auto; }
+}
+.link { white-space: nowrap; }
+
+/* ---------- Phones ----------
+ * Additions to the reference responsive rules (home.css keeps its 1100 / 900 / 640 breakpoints).
+ */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Small phones: logo + language selector + menu button must fit in the header (≤ 380 px). */
+@media (max-width: 380px) {
+  .nav-in { gap: 10px; }
+  .logo { width: 140px; }
+  .nav-right { gap: 8px; }
+  .lang-btn { padding: 0 12px; gap: 6px; }
+}
+/* Narrow program cards (≤ 380 px): thinner photo strip so the price and payment toggle fit. */
+@media (max-width: 380px) {
+  .prog { grid-template-columns: 64px minmax(0, 1fr); }
+  .prog-body { padding-inline: 16px 14px; }
+  .prog-price { font-size: 38px; white-space: nowrap; }
+  .seg { align-self: stretch; }
+  .seg button { flex: 1; padding: 0 8px; font-size: 13.5px; white-space: nowrap; }
+  .exam-top { grid-template-columns: 96px minmax(0, 1fr); }
+  .exam-badge { width: 96px; height: 70px; font-size: 19px; }
+  .px .pv { font-size: 24px; }
+}
+/* ≤ 340 px (320 px phones): keep only the globe icon, the language name stays in aria-label. */
+@media (max-width: 340px) {
+  .logo { width: 124px; }
+  .lang-btn > span { display: none; }
+}
+
+/* Phone browsers: 100vh is taller than the visible area (address bar), so use dvh. */
+.dialog { max-height: calc(100dvh - 40px); overscroll-behavior: contain; }
+.mnav { max-height: calc(100dvh - 70px); overflow-y: auto; }
+
+/* Touch screens: bigger tap area for inline links (WCAG 44 px), without moving the text. */
+@media (pointer: coarse) {
+  .pts a { display: inline-block; padding-block: 11px; margin-block: -11px; }
+  .foot-nav a { min-width: 44px; }
+  .logo { padding-block: 6px; margin-block: -6px; }
+}
+
+/* Touch screens have no real hover: avoid cards staying "lifted" after a tap. */
+@media (hover: none) {
+  .prog:hover, .exam:hover { transform: none; box-shadow: 0 22px 46px -32px rgba(31, 24, 39, .5); }
+  .prog:hover .prog-img img { transform: none; }
+  .btn:hover { transform: none; }
+}

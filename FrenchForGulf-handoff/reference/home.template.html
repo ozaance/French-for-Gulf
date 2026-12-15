@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>French for Gulf — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* see home.css */
+</style>
+</helmet>
+<div class="ffg" id="top" dir="{{ dir }}" lang="{{ htmlLang }}">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- 1 · NAVIGATION -->
+<header class="nav on-dark">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="French for Gulf — home"><img src="assets/logo-white.png" alt="French for Gulf — learning French simply" width="516" height="143"></a>
+    <nav class="links" aria-label="Main">
+      <a class="link on" href="#top" aria-current="page">Home</a>
+      <a class="link" href="#programs">Programs</a>
+      <a class="link" href="#exams">Exam Prep</a>
+      <a class="link" href="#about">About</a>
+      <a class="link" href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang">
+        <button class="lang-btn" aria-haspopup="true" aria-expanded="{{ langExpanded }}" aria-label="Language: {{ langName }}" onClick="{{ toggleLang }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"></path></svg>
+          <span>{{ langCode }}</span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </button>
+        <div class="lang-menu {{ langMenuOpen }}">
+          <sc-for list="{{ langs }}" as="l" hint-placeholder-count="3">
+            <button class="{{ l.cls }}" lang="{{ l.code }}" onClick="{{ l.pick }}">
+              <span>{{ l.label }}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+            </button>
+          </sc-for>
+          <p class="lang-note">Prototype: French and Arabic copy is not written yet. Choosing العربية previews the right-to-left layout.</p>
+        </div>
+      </div>
+      <button class="btn btn-lilac btn-sm nav-cta" onClick="{{ openBook }}">Book a Trial Lesson</button>
+      <button class="menu-btn" aria-label="{{ menuLabel }}" aria-expanded="{{ menuExpanded }}" onClick="{{ toggleMenu }}">
+        <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></sc-if>
+        <sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></sc-if>
+      </button>
+    </div>
+  </div>
+  <div class="mnav {{ menuOpenCls }}">
+    <a class="mlink" href="#top" onClick="{{ closeMenu }}">Home</a>
+    <a class="mlink" href="#programs" onClick="{{ closeMenu }}">Programs</a>
+    <a class="mlink" href="#exams" onClick="{{ closeMenu }}">Exam Prep</a>
+    <a class="mlink" href="#about" onClick="{{ closeMenu }}">About</a>
+    <a class="mlink" href="#contact" onClick="{{ closeMenu }}">Contact</a>
+    <button class="btn btn-lilac" onClick="{{ openBook }}">Book a Trial Lesson</button>
+  </div>
+</header>
+<sc-if value="{{ langOpen }}" hint-placeholder-val="{{ false }}"><button class="scrim" aria-label="Close language menu" onClick="{{ closeLang }}"></button></sc-if>
+
+<main id="main">
+
+<!-- 2 · HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-media">
+    <img src="assets/photo-hero.ai-generated.jpg" alt="A woman at a Parisian balcony table with a laptop and coffee, the Eiffel Tower behind her" data-provisional="ai-generated">
+  </div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow rise" style="--d:.1s">Private online French coaching</p>
+      <h1 id="hero-title" class="rise" style="--d:.2s"><span class="blk">Learn French with</span> <em class="blk">confidence</em></h1>
+      <p class="lead rise" style="--d:.35s">Personalized 1:1 online French coaching for Gulf learners, professionals, and exam preparation.</p>
+      <div class="hero-actions rise" style="--d:.5s">
+        <button class="btn btn-primary" onClick="{{ openBook }}">Book a Trial Lesson <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+        <a class="btn btn-ghost" href="#programs">View Programs</a>
+      </div>
+      <p class="hero-note rise" style="--d:.65s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"></rect><path d="m16 10.5 5-3v9l-5-3"></path></svg>Online via Zoom or Google Meet</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · PROGRAMS -->
+<section class="sec" id="programs" aria-labelledby="programs-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-title"><h2 id="programs-title">Our French Programs</h2></div>
+      <p class="eyebrow">Tailored learning journeys for real progress</p>
+    </div>
+
+    <div class="progs">
+      <!-- Kickstart -->
+      <article class="prog">
+        <div class="prog-img"><img src="assets/photo-kickstart.ai-generated.jpg" alt="A Parisian window framed by pink flowers" data-provisional="ai-generated"></div>
+        <div class="prog-body">
+          <span class="tag">4 weeks</span>
+          <h3 class="prog-name">Kickstart</h3>
+          <p class="prog-price">€290</p>
+          <p class="prog-meta">4 one-hour lessons</p>
+          <ul class="pts">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Daily challenges included</li>
+          </ul>
+          <p class="prog-promise">Learn your first words in French.</p>
+          <div class="prog-foot"><span>≈ €73 per lesson</span><button class="prog-go" aria-label="Book a trial lesson for Kickstart" onClick="{{ bookKick }}"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div>
+        </div>
+      </article>
+
+      <!-- 12-Week Challenge -->
+      <article class="prog rec on-dark">
+        <div class="prog-img"><img src="assets/photo-12week.ai-generated.jpg" alt="An ornate Parisian street lamp against a cream building" data-provisional="ai-generated"></div>
+        <div class="prog-body">
+          <span class="tag">Recommended</span>
+          <h3 class="prog-name">12-Week Challenge</h3>
+          <p class="prog-price">{{ price12 }} <small>{{ price12sub }}</small></p>
+          <div class="seg" role="group" aria-label="Payment option">
+            <button class="{{ payFullCls }}" aria-pressed="{{ payFullP }}" onClick="{{ setFull }}">Pay in full</button>
+            <button class="{{ paySplitCls }}" aria-pressed="{{ paySplitP }}" onClick="{{ setSplit }}">2 payments</button>
+          </div>
+          <p class="prog-meta">12 weeks · 12 one-hour lessons</p>
+          <ul class="pts">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Daily challenges included</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><a href="#guarantee" style="text-decoration:underline;text-underline-offset:3px">Progress Guarantee</a> applies</li>
+          </ul>
+          <p class="prog-promise">Hold a real 5-minute conversation in French in 12 weeks.</p>
+          <div class="prog-foot"><span>≈ €66 per lesson</span><button class="prog-go" aria-label="Book a trial lesson for the 12-Week Challenge" onClick="{{ bookTwelve }}"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div>
+        </div>
+      </article>
+
+      <!-- Challenge Duo -->
+      <article class="prog">
+        <div class="prog-img"><img src="assets/photo-duo.ai-generated.jpg" alt="A Parisian café terrace table with a croissant" data-provisional="ai-generated"></div>
+        <div class="prog-body">
+          <span class="tag">For two</span>
+          <h3 class="prog-name">Challenge Duo</h3>
+          <p class="prog-price">€590 <small>per person</small></p>
+          <p class="prog-meta">12 weeks · 12 one-hour lessons</p>
+          <ul class="pts">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>For 2 friends or siblings</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Daily challenges included</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><a href="#guarantee" style="text-decoration:underline;text-underline-offset:3px">Progress Guarantee</a> applies</li>
+          </ul>
+          <p class="prog-promise">Same promise as the 12-Week Challenge.</p>
+          <div class="prog-foot"><span>≈ €49 per lesson</span><button class="prog-go" aria-label="Book a trial lesson for Challenge Duo" onClick="{{ bookDuo }}"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- 4 · GUARANTEE -->
+    <aside class="guar" id="guarantee" aria-labelledby="guar-title">
+      <h3 class="guar-title" id="guar-title"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="20" r="14"></circle><circle cx="24" cy="20" r="9.500"></circle><path d="m19.500 20.200 3.300 3.300 6-6.200"></path><path d="M16 31.500 12.500 44l11.500-5.500L35.500 44 32 31.500"></path></svg><span>Our Progress Guarantee</span></h3>
+      <div class="guar-sep" aria-hidden="true"></div>
+      <div class="guar-text">
+        <span class="guar-tag">12-week plans</span>
+        <p>Attend every lesson and complete 90% of the challenges. If you can't hold the conversation at week 12, you get 2 extra weeks of coaching free.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- 5 · EXAM PREP -->
+<section class="sec" id="exams" aria-labelledby="exams-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-title"><h2 id="exams-title">Exam Preparation</h2></div>
+      <p class="eyebrow">Prepare for your official French exams with confidence</p>
+    </div>
+    <div class="exams">
+      <sc-for list="{{ exams }}" as="e" hint-placeholder-count="3">
+        <article class="exam">
+          <div class="exam-top">
+            <div class="{{ e.badgeCls }}"><svg viewBox="0 0 140 100" aria-hidden="true"><g><path d="M59.6 91.7 A43 43 0 0 1 61.1 7.9" fill="none"/><ellipse cx="58.3" cy="86.1" rx="2.6" ry="6.2" transform="rotate(170 58.3 86.1)"/><ellipse cx="55.2" cy="95.7" rx="2.6" ry="6.2" transform="rotate(226 55.2 95.7)"/><ellipse cx="46.2" cy="79.6" rx="2.6" ry="6.2" transform="rotate(191 46.2 79.6)"/><ellipse cx="39.9" cy="87.4" rx="2.6" ry="6.2" transform="rotate(247 39.9 87.4)"/><ellipse cx="37.2" cy="69.2" rx="2.6" ry="6.2" transform="rotate(212 37.2 69.2)"/><ellipse cx="28.6" cy="74.2" rx="2.6" ry="6.2" transform="rotate(268 28.6 74.2)"/><ellipse cx="32.5" cy="56.2" rx="2.6" ry="6.2" transform="rotate(233 32.5 56.2)"/><ellipse cx="22.6" cy="57.9" rx="2.6" ry="6.2" transform="rotate(289 22.6 57.9)"/><ellipse cx="32.8" cy="42.5" rx="2.6" ry="6.2" transform="rotate(253 32.8 42.5)"/><ellipse cx="23.0" cy="40.5" rx="2.6" ry="6.2" transform="rotate(309 23.0 40.5)"/><ellipse cx="37.9" cy="29.7" rx="2.6" ry="6.2" transform="rotate(274 37.9 29.7)"/><ellipse cx="29.4" cy="24.4" rx="2.6" ry="6.2" transform="rotate(330 29.4 24.4)"/><ellipse cx="47.2" cy="19.6" rx="2.6" ry="6.2" transform="rotate(295 47.2 19.6)"/><ellipse cx="41.2" cy="11.6" rx="2.6" ry="6.2" transform="rotate(351 41.2 11.6)"/><ellipse cx="59.5" cy="13.5" rx="2.6" ry="6.2" transform="rotate(316 59.5 13.5)"/><ellipse cx="56.8" cy="3.9" rx="2.6" ry="6.2" transform="rotate(372 56.8 3.9)"/></g><g transform="translate(140 0) scale(-1 1)"><path d="M59.6 91.7 A43 43 0 0 1 61.1 7.9" fill="none"/><ellipse cx="58.3" cy="86.1" rx="2.6" ry="6.2" transform="rotate(170 58.3 86.1)"/><ellipse cx="55.2" cy="95.7" rx="2.6" ry="6.2" transform="rotate(226 55.2 95.7)"/><ellipse cx="46.2" cy="79.6" rx="2.6" ry="6.2" transform="rotate(191 46.2 79.6)"/><ellipse cx="39.9" cy="87.4" rx="2.6" ry="6.2" transform="rotate(247 39.9 87.4)"/><ellipse cx="37.2" cy="69.2" rx="2.6" ry="6.2" transform="rotate(212 37.2 69.2)"/><ellipse cx="28.6" cy="74.2" rx="2.6" ry="6.2" transform="rotate(268 28.6 74.2)"/><ellipse cx="32.5" cy="56.2" rx="2.6" ry="6.2" transform="rotate(233 32.5 56.2)"/><ellipse cx="22.6" cy="57.9" rx="2.6" ry="6.2" transform="rotate(289 22.6 57.9)"/><ellipse cx="32.8" cy="42.5" rx="2.6" ry="6.2" transform="rotate(253 32.8 42.5)"/><ellipse cx="23.0" cy="40.5" rx="2.6" ry="6.2" transform="rotate(309 23.0 40.5)"/><ellipse cx="37.9" cy="29.7" rx="2.6" ry="6.2" transform="rotate(274 37.9 29.7)"/><ellipse cx="29.4" cy="24.4" rx="2.6" ry="6.2" transform="rotate(330 29.4 24.4)"/><ellipse cx="47.2" cy="19.6" rx="2.6" ry="6.2" transform="rotate(295 47.2 19.6)"/><ellipse cx="41.2" cy="11.6" rx="2.6" ry="6.2" transform="rotate(351 41.2 11.6)"/><ellipse cx="59.5" cy="13.5" rx="2.6" ry="6.2" transform="rotate(316 59.5 13.5)"/><ellipse cx="56.8" cy="3.9" rx="2.6" ry="6.2" transform="rotate(372 56.8 3.9)"/></g></svg><span style="white-space:pre-line;text-align:center;line-height:1.02">{{ e.name }}</span></div>
+            <dl class="exam-prices">
+              <div class="px"><dt>30 min</dt><dd><span class="pv">{{ e.p30 }}</span></dd></div>
+              <div class="px"><dt>1 hour</dt><dd><span class="pv">{{ e.p60 }}</span></dd></div>
+            </dl>
+          </div>
+          <p class="exam-sub">{{ e.sub }}</p>
+          <button class="exam-btn" aria-expanded="{{ e.expanded }}" onClick="{{ e.toggle }}"><span>Packs of 10 sessions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+          <div class="{{ e.moreCls }}"><div><div class="inner">
+            <div class="px"><span class="lbl">10 × 30 min</span><span class="pv">{{ e.k30 }}</span></div>
+            <div class="px"><span class="lbl">10 × 1 hour</span><span class="pv">{{ e.k60 }}</span></div>
+          </div></div></div>
+        </article>
+      </sc-for>
+    </div>
+    <p class="foot-note">These rates cover preparation only. Exam registration fees are paid separately at the exam centre.</p>
+  </div>
+</section>
+
+<!-- 6 · HOW IT WORKS -->
+<section class="sec" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-title"><h2 id="how-title">How It Works</h2></div>
+      <p class="eyebrow">A simple, flexible process</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="step-n" aria-hidden="true">1</span><div><h3>Choose your program</h3><p>Select the learning journey that fits your goals.</p></div></div>
+      <svg class="step-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M15 7l5 5-5 5"></path></svg>
+      <div class="step"><span class="step-n" aria-hidden="true">2</span><div><h3>Book your lesson</h3><p>Pick a time that works for you and confirm your booking.</p></div></div>
+      <svg class="step-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M15 7l5 5-5 5"></path></svg>
+      <div class="step"><span class="step-n" aria-hidden="true">3</span><div><h3>Start speaking French</h3><p>Learn, practice, and build real confidence, step by step.</p></div></div>
+    </div>
+    <p class="how-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"></rect><path d="m16 10.5 5-3v9l-5-3"></path></svg>Every lesson takes place online, on Zoom or Google Meet.</p>
+  </div>
+</section>
+
+<!-- 7 · APPROACH -->
+<section class="sec" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="appr">
+      <div class="appr-img"><img src="assets/photo-approach.ai-generated.jpg" alt="Hydrangeas, French books and a cup of coffee on a marble table" data-provisional="ai-generated"></div>
+      <div>
+        <p class="eyebrow">Our approach</p>
+        <h2 id="about-title">Personalized French coaching for Gulf learners</h2>
+        <p class="lead">Personalized, goal-oriented French coaching designed for Gulf learners and busy professionals. Build real language skills, prepare for official exams, and use French with confidence in studies, work, and travel.</p>
+        <ul class="pillars">
+          <li class="pillar"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20c1.4-3.8 4.4-5.5 7.5-5.5s6.100 1.700 7.500 5.500"></path></svg></i><div><h3>Private 1:1 lessons</h3><p>Every lesson is one-to-one, shaped around your goals.</p></div></li>
+          <li class="pillar"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"></rect><path d="M8 3v4M16 3v4M3.500 10h17M9 15l2 2 4-4"></path></svg></i><div><h3>Daily challenges</h3><p>Included in every program, to keep French part of your day.</p></div></li>
+          <li class="pillar"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"></circle><circle cx="12" cy="12" r="4.500"></circle><circle cx="12" cy="12" r="1" fill="#1f1827"></circle></svg></i><div><h3>A clear goal</h3><p>From your first words to a real 5-minute conversation.</p></div></li>
+          <li class="pillar"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.500h6A3 3 0 0 1 12 8.500V20a2 2 0 0 0-2-2H3zM21 5.500h-6A3 3 0 0 0 12 8.500V20a2 2 0 0 1 2-2h7z"></path></svg></i><div><h3>Beyond conversation</h3><p>School support, official exam preparation and coaching for executives.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · FINAL CTA -->
+<section class="cta on-dark" id="contact" aria-labelledby="cta-title">
+  <svg class="cta-art" viewBox="0 0 420 250" aria-hidden="true"><path d="M0 226H420"></path><path d="M258 226C274 183 286 151 292 123C296 101 298 71 300 35"></path><path d="M342 226C326 183 314 151 308 123C304 101 302 71 300 35"></path><path d="M300 35V16"></path><path d="M278 169H322M292 123H308M269 196H331"></path><path d="M274 226C274 201 326 201 326 226"></path><path d="M279 169 307 196M321 169 293 196M293 123 315 169M307 123 285 169"></path><path d="M26 226V206M26 175a16 16 0 1 0 0 32a16 16 0 1 0 0-32"></path><path d="M70 226V210M70 181a16 16 0 1 0 0 32a16 16 0 1 0 0-32"></path><path d="M114 226V204M114 173a16 16 0 1 0 0 32a16 16 0 1 0 0-32"></path><path d="M356 226V176L364 164H404L412 176V226M368 176V226M400 176V226M356 192H412"></path></svg>
+  <div class="wrap cta-in">
+    <h2 id="cta-title"><span class="blk">Ready to speak French</span> <em class="blk">with confidence?</em></h2>
+    <div class="cta-side">
+      <p>Book a trial lesson and discover a personalized learning experience with French for Gulf.</p>
+      <button class="btn btn-lilac" onClick="{{ openBook }}">Book a Trial Lesson <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 9 · FOOTER -->
+<footer class="foot on-dark">
+  <div class="wrap foot-in">
+    <a class="logo" href="#top" aria-label="French for Gulf — back to top"><img src="assets/logo-white.png" alt="French for Gulf — learning French simply" width="516" height="143"></a>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#top">Home</a><a href="#programs">Programs</a><a href="#exams">Exam Prep</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="ig" href="#" aria-label="French for Gulf on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.200" cy="6.800" r=".7" fill="currentColor"></circle></svg></a>
+    <p class="copy">© French for Gulf. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- BOOKING DIALOG (prototype: no data leaves the page) -->
+<sc-if value="{{ bookOpen }}" hint-placeholder-val="{{ false }}">
+<div class="modal">
+  <button class="modal-bg" aria-label="Close booking form" onClick="{{ closeBook }}"></button>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title" onKeyDown="{{ dlgKey }}">
+    <button class="x" aria-label="Close" onClick="{{ closeBook }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <p class="eyebrow">Trial lesson</p>
+      <h2 id="dlg-title" style="margin-top:12px">Book a Trial Lesson</h2>
+      <p class="lead2">Tell us a little about you and the program you have in mind.</p>
+      <form onSubmit="{{ submitBook }}">
+        <div class="field"><label for="f-name">Full name</label><input class="input" id="f-name" name="name" type="text" autocomplete="name" required placeholder="Your name"></div>
+        <div class="field"><label for="f-mail">Email</label><input class="input" id="f-mail" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+        <div class="field"><span class="lbl" id="f-prog">Program</span>
+          <div class="chips" role="group" aria-labelledby="f-prog">
+            <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+              <button type="button" class="{{ c.cls }}" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}">{{ c.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div class="field"><label for="f-when">Preferred days and times</label><input class="input" id="f-when" name="when" type="text" placeholder="e.g. weekday evenings, Gulf time"></div>
+        <button class="btn btn-primary" type="submit">Request my trial lesson <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+        <p class="proto">Prototype only: this form does not send anything. The booking method (calendar, WhatsApp or email) is still to be confirmed.</p>
+      </form>
+    </sc-if>
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div class="done">
+        <span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"></path></svg></span>
+        <h2 id="dlg-title">Merci — thank you</h2>
+        <p class="lead2">This is where the confirmation message will appear once booking is connected.</p>
+        <p class="proto" style="text-align:start">Prototype only: nothing was sent.</p>
+        <button class="btn btn-ghost" onClick="{{ closeBook }}">Close</button>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3854}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { menu: false, langOpen: false, code: 'en', book: false, sent: false, prog: '12-Week Challenge', pay: 'full', exam: '', toast: '' };
+    this._t = null;
+  }
+  componentWillUnmount() { if (this._t) clearTimeout(this._t); }
+  say(msg) {
+    this.setState({ toast: msg });
+    if (this._t) clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 4600);
+  }
+  renderVals() {
+    const s = this.state;
+    const L = { en: ['EN', 'English'], fr: ['FR', 'Français'], ar: ['AR', 'العربية'] };
+    const langs = [
+      { code: 'en', label: 'English' },
+      { code: 'fr', label: 'Français' },
+      { code: 'ar', label: 'العربية' }
+    ].map((l) => ({
+      ...l,
+      cls: 'lang-item' + (s.code === l.code ? ' sel' : ''),
+      pick: () => {
+        this.setState({ code: l.code, langOpen: false, menu: false });
+        if (l.code === 'fr') this.say('Version française à venir. English remains the prototype language.');
+        if (l.code === 'ar') this.say('RTL layout preview: Arabic copy will be added with the translation.');
+        if (l.code === 'en') this.say('');
+      }
+    }));
+    const chipLabels = ['Kickstart', '12-Week Challenge', 'Challenge Duo', 'Exam preparation', 'Not sure yet'];
+    const chips = chipLabels.map((label) => ({
+      label,
+      cls: 'chip' + (s.prog === label ? ' on' : ''),
+      pressed: s.prog === label ? 'true' : 'false',
+      pick: () => this.setState({ prog: label })
+    }));
+    const E = [
+      { key: 'delf', name: 'DELF', sub: 'A1 to B2, including school and junior', p30: '€56', p60: '€97', k30: '€505', k60: '€875', sm: false },
+      { key: 'dalf', name: 'DALF', sub: 'C1 and C2', p30: '€64', p60: '€110', k30: '€575', k60: '€990', sm: false },
+      { key: 'tcf', name: 'TCF\n&\nTEF', sub: 'Same rates for TCF and TEF', p30: '€64', p60: '€110', k30: '€575', k60: '€990', sm: true }
+    ];
+    const exams = E.map((e) => {
+      const open = s.exam === e.key;
+      return {
+        ...e,
+        badgeCls: 'exam-badge' + (e.sm ? ' sm' : ''),
+        expanded: open ? 'true' : 'false',
+        moreCls: 'exam-more' + (open ? ' open' : ''),
+        toggle: () => this.setState({ exam: open ? '' : e.key })
+      };
+    });
+    const split = s.pay === 'split';
+    const book = (p) => () => this.setState({ book: true, sent: false, prog: p, menu: false });
+    return {
+      dir: s.code === 'ar' ? 'rtl' : 'ltr',
+      htmlLang: s.code,
+      langCode: L[s.code][0],
+      langName: L[s.code][1],
+      langs,
+      langOpen: s.langOpen,
+      langExpanded: s.langOpen ? 'true' : 'false',
+      langMenuOpen: s.langOpen ? 'open' : '',
+      toggleLang: () => this.setState({ langOpen: !s.langOpen }),
+      closeLang: () => this.setState({ langOpen: false }),
+      menuOpenCls: s.menu ? 'open' : '',
+      menuExpanded: s.menu ? 'true' : 'false',
+      menuLabel: s.menu ? 'Close menu' : 'Open menu',
+      menu: s.menu,
+      menuClosed: !s.menu,
+      toggleMenu: () => this.setState({ menu: !s.menu, langOpen: false }),
+      closeMenu: () => this.setState({ menu: false }),
+      openBook: () => this.setState({ book: true, sent: false, menu: false }),
+      bookKick: book('Kickstart'),
+      bookTwelve: book('12-Week Challenge'),
+      bookDuo: book('Challenge Duo'),
+      closeBook: () => this.setState({ book: false }),
+      dlgKey: (e) => { if (e && e.key === 'Escape') this.setState({ book: false }); },
+      submitBook: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); },
+      bookOpen: s.book,
+      sent: s.sent,
+      notSent: !s.sent,
+      chips,
+      exams,
+      price12: split ? '2 × €395' : '€790',
+      price12sub: split ? '€790 in total' : 'one payment',
+      payFullCls: s.pay === 'full' ? 'on' : '',
+      paySplitCls: split ? 'on' : '',
+      payFullP: s.pay === 'full' ? 'true' : 'false',
+      paySplitP: split ? 'true' : 'false',
+      setFull: () => this.setState({ pay: 'full' }),
+      setSplit: () => this.setState({ pay: 'split' }),
+      toast: s.toast,
+      toastOn: !!s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>
